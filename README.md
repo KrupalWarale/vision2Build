@@ -10,7 +10,7 @@
 
 ---
 
-**LIVE DEMO** <!-- Add your deployed app URL here --> `https://your-live-demo-url`
+**LIVE DEMO** <!-- Add your deployed app URL here --> `vision-2-build.vercel.app`
 
 <br/>
 
@@ -24,6 +24,8 @@
 
 *Turn raw product documents into interactive, validated engineering blueprints*
 
+
+
 </div>
 
 ---
@@ -33,6 +35,10 @@
 Software specifications usually live in scattered PDFs, docs, and chat threads—making it hard to spot missing requirements, hidden dependencies, or downstream impacts before coding begins.
 
 **Vision2Build closes this gap.**
+
+
+https://github.com/user-attachments/assets/63a460fc-c78c-43ac-b8f6-aea04dc4c7aa
+
 
 ---
 
@@ -75,34 +81,8 @@ Ingest  →  Extract  →  Clarify  →  Enrich  →  Validate  →  Simulate  �
 
 ### Screenshots
 
-<table>
-  <tr>
-    <td width="33%" align="center">
-      <!-- Replace src with your screenshot URL -->
-      <img src="YOUR_GRAPH_WORKSPACE_SCREENSHOT" width="100%" alt="Graph Workspace" />
-      <br/>
-      <b>Graph Workspace</b>
-      <br/>
-      <sub>Interactive spec graph</sub>
-    </td>
-    <td width="33%" align="center">
-      <!-- Replace src with your screenshot URL -->
-      <img src="YOUR_INSPECTOR_VALIDATION_SCREENSHOT" width="100%" alt="Validation & Inspector" />
-      <br/>
-      <b>Node Inspector & Validation</b>
-      <br/>
-      <sub>Enrich & verify quality</sub>
-    </td>
-    <td width="33%" align="center">
-      <!-- Replace src with your screenshot URL -->
-      <img src="YOUR_BLUEPRINT_EXPORT_SCREENSHOT" width="100%" alt="Blueprint Export" />
-      <br/>
-      <b>Blueprint & History</b>
-      <br/>
-      <sub>Track versions & export</sub>
-    </td>
-  </tr>
-</table>
+<img width="1910" height="1004" alt="{2380D969-3FB9-4FBE-86D9-61056B1F9D86}" src="https://github.com/user-attachments/assets/c5095725-d5db-4ed9-8ec1-8f186017034e" />
+
 
 ---
 
