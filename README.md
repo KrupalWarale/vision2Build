@@ -29,7 +29,7 @@
 
 Many software projects begin with an idea, but that idea is not always clearly defined. Users often know what they want to achieve but struggle to explain every feature, business rule, constraint, or expected behavior. As a result, developers must interpret incomplete descriptions, make assumptions, and repeatedly go back to clients for clarification.
 
-This gap in communication can lead to misunderstood requirements, overlooked features, conflicting expectations, project delays, and costly rework. Even when requirements are documented, they are often scattered across conversations and documents, making it difficult to understand how different requirements relate to one another or how a change in one area may affect the rest of the project.
+This gap in communication can lead to misunderstood requirements, overlooked features, conflicting expectation. Even when requirements are documented, they are often scattered across conversations and documents, making it difficult to understand how different requirements relate to one another or how a change in one area may affect the rest of the project.
 
 The real challenge is not just collecting requirements; it is turning an evolving idea into a clear, consistent, and traceable understanding of what needs to be built. This challenge affects software development companies, freelance developers, startups, student project teams, and clients alike.
 
@@ -39,7 +39,7 @@ The real challenge is not just collecting requirements; it is turning an evolvin
 
 ## The Solution
 
-Vision2Build is an AI-powered requirement engineering platform that transforms unclear project ideas into structured, traceable, and research-supported software development blueprints.
+Vision2Build is an Agentic AI-powered requirement engineering platform that transforms unclear project ideas into structured, traceable, and research-supported software development blueprints.
 
 1. **Project Idea Analysis:** AI agents analyze the client's project description and uploaded documents to understand the project scope and objectives.
 
