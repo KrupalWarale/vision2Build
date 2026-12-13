@@ -49,8 +49,6 @@ It connects requirements, components, APIs, data entities and testing criteria, 
   <br>
 
 <div align="center">
----
-
  
 ## VIDEO DEMO
 
