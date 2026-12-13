@@ -11,13 +11,7 @@
 <p>Transform raw product requirements into interactive, validated engineering blueprints.</p>
 
 <br>
-
-<br><br>
-
 <a href="https://vision-2-build.vercel.app/">Explore the Live Demo</a>
-
-<br><br>
-
 <br><br>
 
 <img src="https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React">
@@ -174,19 +168,7 @@ The complete workflow takes a project from document ingestion to an exportable e
 
 ---
 
-## 07 — Application Preview
 
-<div align="center">
-
-<img width="100%" src="https://github.com/user-attachments/assets/6af42766-a193-466e-92f4-12a7fd5cca8a" alt="Vision2Build application interface">
-
-<br>
-
-<sub>Interactive workspace and specification graph</sub>
-
-</div>
-
----
 
 ## 08 — Getting Started
 
@@ -249,3 +231,15 @@ The application runs at:
 <sub>Transforming requirements into engineering clarity.</sub>
 
 </div>
+
+<div align="center">
+
+<img width="100%" src="https://github.com/user-attachments/assets/6af42766-a193-466e-92f4-12a7fd5cca8a" alt="Vision2Build application interface">
+
+<br>
+
+<sub>Interactive workspace and specification graph</sub>
+
+</div>
+
+---
