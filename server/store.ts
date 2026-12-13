@@ -3,8 +3,10 @@ import path from 'path';
 import { createDemoProject } from '../src/data/demoProject.ts';
 import type { ProjectRecord } from '../src/types.ts';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const BUNDLED_DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = process.env.VERCEL ? '/tmp/vision2build-data' : BUNDLED_DATA_DIR;
 const DATA_FILE = path.join(DATA_DIR, 'projects.json');
+const BUNDLED_DATA_FILE = path.join(BUNDLED_DATA_DIR, 'projects.json');
 
 interface StoreState {
   projects: ProjectRecord[];
@@ -15,6 +17,10 @@ function ensureStoreFile(): void {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
   if (!fs.existsSync(DATA_FILE)) {
+    if (process.env.VERCEL && fs.existsSync(BUNDLED_DATA_FILE)) {
+      fs.copyFileSync(BUNDLED_DATA_FILE, DATA_FILE);
+      return;
+    }
     const initial: StoreState = { projects: [createDemoProject()] };
     atomicWrite(initial);
   }

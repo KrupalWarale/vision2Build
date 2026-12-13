@@ -27,8 +27,10 @@ interface PersistentCacheState {
   fingerprints: Record<string, string>;
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const BUNDLED_DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = process.env.VERCEL ? '/tmp/vision2build-data' : BUNDLED_DATA_DIR;
 const CACHE_FILE = path.join(DATA_DIR, 'cache.json');
+const BUNDLED_CACHE_FILE = path.join(BUNDLED_DATA_DIR, 'cache.json');
 const CACHE_TTL_MS = 14 * 24 * 60 * 60 * 1000; // 14 days
 
 let memoryCache: PersistentCacheState | null = null;
@@ -47,8 +49,13 @@ function emptyState(): PersistentCacheState {
 function loadState(): PersistentCacheState {
   if (memoryCache) return memoryCache;
   try {
-    if (fs.existsSync(CACHE_FILE)) {
-      const raw = fs.readFileSync(CACHE_FILE, 'utf-8');
+    const sourceFile = fs.existsSync(CACHE_FILE)
+      ? CACHE_FILE
+      : process.env.VERCEL && fs.existsSync(BUNDLED_CACHE_FILE)
+        ? BUNDLED_CACHE_FILE
+        : null;
+    if (sourceFile) {
+      const raw = fs.readFileSync(sourceFile, 'utf-8');
       const parsed = JSON.parse(raw) as Partial<PersistentCacheState>;
       memoryCache = {
         serper: parsed.serper ?? {},
