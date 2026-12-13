@@ -48,7 +48,12 @@ It connects requirements, components, APIs, data entities and testing criteria, 
 
 <div align="center">
 
-**From scattered requirements to structured engineering blueprints.**
+## VIDEO DEMO
+
+
+https://github.com/user-attachments/assets/a3247d62-5244-484e-b6ca-5d546eeabe4e
+
+
 
 </div>
 
