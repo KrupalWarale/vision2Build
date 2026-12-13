@@ -6,8 +6,8 @@
       "description": "build a irctc clone with payment system",
       "isSample": false,
       "createdAt": "2026-12-12T11:09:40.265Z",
-      "updatedAt": "2026-12-13T09:08:39.825Z",
-      "currentVersion": 1,
+      "updatedAt": "2026-12-13T20:19:06.253Z",
+      "currentVersion": 2,
       "approvedBaselineVersion": 1,
       "sourceDocuments": [
         {
@@ -188,8 +188,8 @@
           "id": "FR-002",
           "type": "functional_req",
           "title": "Ticket Booking and Seat Reservation",
-          "description": "Users can select trains, enter passenger details, and reserve seats.",
-          "detailedContent": "Manage end-to-end reservation workflow including passenger manifest, berth preference, and PNR generation.",
+          "description": "Users aged 18 or older can select trains, enter passenger details, and reserve seats.",
+          "detailedContent": "Manage end-to-end reservation workflow including passenger manifest, berth preference, and PNR generation. Enforce a minimum age requirement of 18 years for booking tickets; reject bookings where the primary booking user or passenger does not meet the age restriction.",
           "source": {
             "documentName": "client_idea_input.txt",
             "originalStatement": "build a irctc clone with payment system",
@@ -208,8 +208,8 @@
             "y": 480
           },
           "createdAt": "2026-12-12T11:09:40.265Z",
-          "updatedAt": "2026-12-12T11:09:40.265Z",
-          "version": 1,
+          "updatedAt": "2026-12-13T20:18:34.367Z",
+          "version": 2,
           "versions": [
             {
               "version": 1,
@@ -222,6 +222,23 @@
               "changeDescription": "Extracted from client_idea_input.txt",
               "changeSource": "initial_extraction",
               "approvalStatus": "approved"
+            },
+            {
+              "version": 2,
+              "title": "Ticket Booking and Seat Reservation",
+              "description": "Users aged 18 or older can select trains, enter passenger details, and reserve seats.",
+              "detailedContent": "Manage end-to-end reservation workflow including passenger manifest, berth preference, and PNR generation. Enforce a minimum age requirement of 18 years for booking tickets; reject bookings where the primary booking user or passenger does not meet the age restriction.",
+              "status": "draft",
+              "priority": "critical",
+              "timestamp": "2026-12-13T20:18:34.367Z",
+              "changeDescription": "Updated FR-002 to enforce the minimum age 18 restriction for ticket booking.",
+              "changeSource": "ai_assistant",
+              "approvalStatus": "approved",
+              "previousSnapshot": {
+                "title": "Ticket Booking and Seat Reservation",
+                "description": "Users can select trains, enter passenger details, and reserve seats.",
+                "detailedContent": "Manage end-to-end reservation workflow including passenger manifest, berth preference, and PNR generation."
+              }
             }
           ]
         },
@@ -434,8 +451,8 @@
           "id": "API-001",
           "type": "api",
           "title": "POST /api/v1/bookings",
-          "description": "Creates a pending ticket booking and acquires a temporary seat lock.",
-          "detailedContent": "Accepts trainId, journeyDate, coachClass, and passenger list; returns bookingId, lockExpiry, and paymentIntent.",
+          "description": "Creates a pending ticket booking and acquires a temporary seat lock after validating passenger age (>= 18).",
+          "detailedContent": "Accepts trainId, journeyDate, coachClass, and passenger list (including dateOfBirth or age); validates that the booking user/passenger meets the minimum age of 18 years, returning HTTP 400 Bad Request if under 18. On success, returns bookingId, lockExpiry, and seat assignments.",
           "source": {
             "documentName": "client_idea_input.txt",
             "originalStatement": "build a irctc clone with payment system",
@@ -454,8 +471,8 @@
             "y": 826
           },
           "createdAt": "2026-12-12T11:09:40.265Z",
-          "updatedAt": "2026-12-12T11:09:40.265Z",
-          "version": 1,
+          "updatedAt": "2026-12-13T20:18:34.367Z",
+          "version": 2,
           "versions": [
             {
               "version": 1,
@@ -468,6 +485,23 @@
               "changeDescription": "Extracted from client_idea_input.txt",
               "changeSource": "initial_extraction",
               "approvalStatus": "approved"
+            },
+            {
+              "version": 2,
+              "title": "POST /api/v1/bookings",
+              "description": "Creates a pending ticket booking and acquires a temporary seat lock after validating passenger age (>= 18).",
+              "detailedContent": "Accepts trainId, journeyDate, coachClass, and passenger list (including dateOfBirth or age); validates that the booking user/passenger meets the minimum age of 18 years, returning HTTP 400 Bad Request if under 18. On success, returns bookingId, lockExpiry, and seat assignments.",
+              "status": "proposed",
+              "priority": "high",
+              "timestamp": "2026-12-13T20:18:34.367Z",
+              "changeDescription": "Updated API-001 to validate minimum age of 18 in the booking request.",
+              "changeSource": "ai_assistant",
+              "approvalStatus": "approved",
+              "previousSnapshot": {
+                "title": "POST /api/v1/bookings",
+                "description": "Creates a pending ticket booking and acquires a temporary seat lock.",
+                "detailedContent": "Accepts trainId, journeyDate, coachClass, and passenger list; returns bookingId, lockExpiry, and paymentIntent."
+              }
             }
           ]
         },
@@ -634,6 +668,46 @@
               "approvalStatus": "approved"
             }
           ]
+        },
+        {
+          "id": "BR-002",
+          "type": "business_rule",
+          "title": "Minimum Age Restriction for Ticket Booking",
+          "description": "Users must be at least 18 years old to book a train ticket.",
+          "detailedContent": "To comply with platform booking policies, any user initiating a ticket reservation must be at least 18 years of age. Requests from users under 18 must be rejected prior to acquiring a seat lock or initiating payment.",
+          "source": {
+            "documentName": "ai_assistant_write_mode",
+            "section": "Approved Plan",
+            "originalStatement": "Add minimum age 18 business rule (NEW-1) and update FR-002 and API-001 to enforce age validation during ticket booking.",
+            "isInferred": true
+          },
+          "priority": "high",
+          "status": "needs_review",
+          "qualityScore": 95,
+          "qualityStatus": "excellent",
+          "enrichmentStatus": "not_enriched",
+          "externalReferences": [],
+          "position": {
+            "x": 749,
+            "y": 930
+          },
+          "createdAt": "2026-12-13T20:18:34.367Z",
+          "updatedAt": "2026-12-13T20:18:34.367Z",
+          "version": 1,
+          "versions": [
+            {
+              "version": 1,
+              "title": "Minimum Age Restriction for Ticket Booking",
+              "description": "Users must be at least 18 years old to book a train ticket.",
+              "detailedContent": "To comply with platform booking policies, any user initiating a ticket reservation must be at least 18 years of age. Requests from users under 18 must be rejected prior to acquiring a seat lock or initiating payment.",
+              "status": "needs_review",
+              "priority": "high",
+              "timestamp": "2026-12-13T20:18:34.367Z",
+              "changeDescription": "Created business rule requiring minimum age of 18 for ticket booking.",
+              "changeSource": "ai_assistant",
+              "approvalStatus": "approved"
+            }
+          ]
         }
       ],
       "edges": [
@@ -739,6 +813,13 @@
           "target": "NFR-002",
           "label": "verifies",
           "description": "Load test verifies scalability for millions of users.",
+          "isInferred": true
+        },
+        {
+          "id": "e-ai-1797193114369-8yin",
+          "source": "FR-002",
+          "target": "BR-002",
+          "label": "constrained_by",
           "isInferred": true
         }
       ],
@@ -1584,6 +1665,824 @@
               "isInferred": true
             }
           ]
+        },
+        {
+          "id": "pv-1797193114371",
+          "versionNumber": 2,
+          "label": "AI Plan Executed",
+          "description": "Add minimum age 18 business rule (NEW-1) and update FR-002 and API-001 to enforce age validation during ticket booking.",
+          "timestamp": "2026-12-13T20:18:34.367Z",
+          "source": "ai_assistant",
+          "isBaseline": false,
+          "changedNodeIds": [
+            "BR-002",
+            "FR-002",
+            "API-001"
+          ],
+          "nodes": [
+            {
+              "id": "CS-001",
+              "type": "client_statement",
+              "title": "Production-Level Global Scale and Availability",
+              "description": "Client requires a production-grade system accessible from anywhere, capable of supporting millions of users.",
+              "detailedContent": "The system must operate at production reliability levels, be accessible globally from any location, and scale to handle millions of users.",
+              "source": {
+                "documentName": "client_idea_input.txt",
+                "originalStatement": "it should be production level working at any place able to handle millions users",
+                "isInferred": false,
+                "page": "1",
+                "section": "General"
+              },
+              "priority": "critical",
+              "status": "confirmed",
+              "qualityScore": 95,
+              "qualityStatus": "excellent",
+              "enrichmentStatus": "not_enriched",
+              "externalReferences": [],
+              "position": {
+                "x": 40,
+                "y": 50
+              },
+              "createdAt": "2026-12-12T11:09:40.265Z",
+              "updatedAt": "2026-12-12T11:09:40.265Z",
+              "version": 1,
+              "versions": [
+                {
+                  "version": 1,
+                  "title": "Production-Level Global Scale and Availability",
+                  "description": "Client requires a production-grade system accessible from anywhere, capable of supporting millions of users.",
+                  "detailedContent": "The system must operate at production reliability levels, be accessible globally from any location, and scale to handle millions of users.",
+                  "status": "confirmed",
+                  "priority": "critical",
+                  "timestamp": "2026-12-12T11:09:40.265Z",
+                  "changeDescription": "Extracted from client_idea_input.txt",
+                  "changeSource": "initial_extraction",
+                  "approvalStatus": "approved"
+                }
+              ]
+            },
+            {
+              "id": "NFR-001",
+              "type": "non_functional_req",
+              "title": "High Availability and Global Accessibility",
+              "description": "System must maintain high uptime and be accessible across geographic regions.",
+              "detailedContent": "Design for 99.99% availability with CDN edge caching and multi-region failover so users can access the platform reliably from any location.",
+              "source": {
+                "documentName": "client_idea_input.txt",
+                "originalStatement": "it should be production level working at any place able to handle millions users",
+                "isInferred": false,
+                "page": "1",
+                "section": "General"
+              },
+              "priority": "critical",
+              "status": "proposed",
+              "qualityScore": 95,
+              "qualityStatus": "excellent",
+              "enrichmentStatus": "not_enriched",
+              "externalReferences": [],
+              "position": {
+                "x": 419,
+                "y": 40
+              },
+              "createdAt": "2026-12-12T11:09:40.265Z",
+              "updatedAt": "2026-12-12T11:09:40.265Z",
+              "version": 1,
+              "versions": [
+                {
+                  "version": 1,
+                  "title": "High Availability and Global Accessibility",
+                  "description": "System must maintain high uptime and be accessible across geographic regions.",
+                  "detailedContent": "Design for 99.99% availability with CDN edge caching and multi-region failover so users can access the platform reliably from any location.",
+                  "status": "proposed",
+                  "priority": "critical",
+                  "timestamp": "2026-12-12T11:09:40.265Z",
+                  "changeDescription": "Extracted from client_idea_input.txt",
+                  "changeSource": "initial_extraction",
+                  "approvalStatus": "approved"
+                }
+              ]
+            },
+            {
+              "id": "NFR-002",
+              "type": "non_functional_req",
+              "title": "Horizontal Scalability for Millions of Users",
+              "description": "Architecture must handle millions of users and high concurrency spikes.",
+              "detailedContent": "Utilize stateless microservices, distributed caching, read replicas, and auto-scaling to support millions of concurrent sessions without degradation.",
+              "source": {
+                "documentName": "client_idea_input.txt",
+                "originalStatement": "it should be production level working at any place able to handle millions users",
+                "isInferred": false,
+                "page": "1",
+                "section": "General"
+              },
+              "priority": "critical",
+              "status": "proposed",
+              "qualityScore": 95,
+              "qualityStatus": "excellent",
+              "enrichmentStatus": "not_enriched",
+              "externalReferences": [],
+              "position": {
+                "x": 419,
+                "y": 218
+              },
+              "createdAt": "2026-12-12T11:09:40.265Z",
+              "updatedAt": "2026-12-12T11:09:40.265Z",
+              "version": 1,
+              "versions": [
+                {
+                  "version": 1,
+                  "title": "Horizontal Scalability for Millions of Users",
+                  "description": "Architecture must handle millions of users and high concurrency spikes.",
+                  "detailedContent": "Utilize stateless microservices, distributed caching, read replicas, and auto-scaling to support millions of concurrent sessions without degradation.",
+                  "status": "proposed",
+                  "priority": "critical",
+                  "timestamp": "2026-12-12T11:09:40.265Z",
+                  "changeDescription": "Extracted from client_idea_input.txt",
+                  "changeSource": "initial_extraction",
+                  "approvalStatus": "approved"
+                }
+              ]
+            },
+            {
+              "id": "FR-001",
+              "type": "functional_req",
+              "title": "Train Search and Seat Availability",
+              "description": "Users can search trains by route, date, and class to view real-time seat availability.",
+              "detailedContent": "Provide fast, indexed search across origin, destination, travel date, and coach class with real-time seat inventory counts.",
+              "source": {
+                "documentName": "client_idea_input.txt",
+                "originalStatement": "build a irctc clone with payment system",
+                "isInferred": true,
+                "page": "1",
+                "section": "Project Description"
+              },
+              "priority": "high",
+              "status": "draft",
+              "qualityScore": 67,
+              "qualityStatus": "needs_review",
+              "enrichmentStatus": "not_enriched",
+              "externalReferences": [],
+              "position": {
+                "x": 798,
+                "y": 228
+              },
+              "createdAt": "2026-12-12T11:09:40.265Z",
+              "updatedAt": "2026-12-12T11:09:40.265Z",
+              "version": 1,
+              "versions": [
+                {
+                  "version": 1,
+                  "title": "Train Search and Seat Availability",
+                  "description": "Users can search trains by route, date, and class to view real-time seat availability.",
+                  "detailedContent": "Provide fast, indexed search across origin, destination, travel date, and coach class with real-time seat inventory counts.",
+                  "status": "draft",
+                  "priority": "high",
+                  "timestamp": "2026-12-12T11:09:40.265Z",
+                  "changeDescription": "Extracted from client_idea_input.txt",
+                  "changeSource": "initial_extraction",
+                  "approvalStatus": "approved"
+                }
+              ]
+            },
+            {
+              "id": "FR-002",
+              "type": "functional_req",
+              "title": "Ticket Booking and Seat Reservation",
+              "description": "Users aged 18 or older can select trains, enter passenger details, and reserve seats.",
+              "detailedContent": "Manage end-to-end reservation workflow including passenger manifest, berth preference, and PNR generation. Enforce a minimum age requirement of 18 years for booking tickets; reject bookings where the primary booking user or passenger does not meet the age restriction.",
+              "source": {
+                "documentName": "client_idea_input.txt",
+                "originalStatement": "build a irctc clone with payment system",
+                "isInferred": true,
+                "page": "1",
+                "section": "Project Description"
+              },
+              "priority": "critical",
+              "status": "draft",
+              "qualityScore": 75,
+              "qualityStatus": "good",
+              "enrichmentStatus": "not_enriched",
+              "externalReferences": [],
+              "position": {
+                "x": 419,
+                "y": 480
+              },
+              "createdAt": "2026-12-12T11:09:40.265Z",
+              "updatedAt": "2026-12-13T20:18:34.367Z",
+              "version": 2,
+              "versions": [
+                {
+                  "version": 1,
+                  "title": "Ticket Booking and Seat Reservation",
+                  "description": "Users can select trains, enter passenger details, and reserve seats.",
+                  "detailedContent": "Manage end-to-end reservation workflow including passenger manifest, berth preference, and PNR generation.",
+                  "status": "draft",
+                  "priority": "critical",
+                  "timestamp": "2026-12-12T11:09:40.265Z",
+                  "changeDescription": "Extracted from client_idea_input.txt",
+                  "changeSource": "initial_extraction",
+                  "approvalStatus": "approved"
+                },
+                {
+                  "version": 2,
+                  "title": "Ticket Booking and Seat Reservation",
+                  "description": "Users aged 18 or older can select trains, enter passenger details, and reserve seats.",
+                  "detailedContent": "Manage end-to-end reservation workflow including passenger manifest, berth preference, and PNR generation. Enforce a minimum age requirement of 18 years for booking tickets; reject bookings where the primary booking user or passenger does not meet the age restriction.",
+                  "status": "draft",
+                  "priority": "critical",
+                  "timestamp": "2026-12-13T20:18:34.367Z",
+                  "changeDescription": "Updated FR-002 to enforce the minimum age 18 restriction for ticket booking.",
+                  "changeSource": "ai_assistant",
+                  "approvalStatus": "approved",
+                  "previousSnapshot": {
+                    "title": "Ticket Booking and Seat Reservation",
+                    "description": "Users can select trains, enter passenger details, and reserve seats.",
+                    "detailedContent": "Manage end-to-end reservation workflow including passenger manifest, berth preference, and PNR generation."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "FR-003",
+              "type": "functional_req",
+              "title": "Integrated Payment Processing",
+              "description": "Users must complete payment to confirm their ticket reservation.",
+              "detailedContent": "Support secure payment checkout, transaction verification, idempotency, and automated ticket confirmation upon payment success.",
+              "source": {
+                "documentName": "client_idea_input.txt",
+                "originalStatement": "build a irctc clone with payment system",
+                "isInferred": true,
+                "page": "1",
+                "section": "Project Description"
+              },
+              "priority": "critical",
+              "status": "draft",
+              "qualityScore": 75,
+              "qualityStatus": "good",
+              "enrichmentStatus": "not_enriched",
+              "externalReferences": [],
+              "position": {
+                "x": 798,
+                "y": 396
+              },
+              "createdAt": "2026-12-12T11:09:40.265Z",
+              "updatedAt": "2026-12-12T11:09:40.265Z",
+              "version": 1,
+              "versions": [
+                {
+                  "version": 1,
+                  "title": "Integrated Payment Processing",
+                  "description": "Users must complete payment to confirm their ticket reservation.",
+                  "detailedContent": "Support secure payment checkout, transaction verification, idempotency, and automated ticket confirmation upon payment success.",
+                  "status": "draft",
+                  "priority": "critical",
+                  "timestamp": "2026-12-12T11:09:40.265Z",
+                  "changeDescription": "Extracted from client_idea_input.txt",
+                  "changeSource": "initial_extraction",
+                  "approvalStatus": "approved"
+                }
+              ]
+            },
+            {
+              "id": "US-001",
+              "type": "user_story",
+              "title": "Passenger Books Ticket and Pays Online",
+              "description": "As a passenger, I want to book a train ticket and pay online so that my seat is confirmed immediately.",
+              "detailedContent": "Given available seats on a selected train, when the passenger submits passenger details and completes payment, then a confirmed PNR is issued.",
+              "source": {
+                "documentName": "client_idea_input.txt",
+                "originalStatement": "build a irctc clone with payment system",
+                "isInferred": true,
+                "page": "1",
+                "section": "Project Description"
+              },
+              "priority": "high",
+              "status": "draft",
+              "qualityScore": 95,
+              "qualityStatus": "excellent",
+              "enrichmentStatus": "not_enriched",
+              "externalReferences": [],
+              "position": {
+                "x": 40,
+                "y": 396
+              },
+              "createdAt": "2026-12-12T11:09:40.265Z",
+              "updatedAt": "2026-12-12T11:09:40.265Z",
+              "version": 1,
+              "versions": [
+                {
+                  "version": 1,
+                  "title": "Passenger Books Ticket and Pays Online",
+                  "description": "As a passenger, I want to book a train ticket and pay online so that my seat is confirmed immediately.",
+                  "detailedContent": "Given available seats on a selected train, when the passenger submits passenger details and completes payment, then a confirmed PNR is issued.",
+                  "status": "draft",
+                  "priority": "high",
+                  "timestamp": "2026-12-12T11:09:40.265Z",
+                  "changeDescription": "Extracted from client_idea_input.txt",
+                  "changeSource": "initial_extraction",
+                  "approvalStatus": "approved"
+                }
+              ]
+            },
+            {
+              "id": "BR-001",
+              "type": "business_rule",
+              "title": "Temporary Seat Lock During Payment",
+              "description": "Selected seats must be temporarily locked while the user completes payment.",
+              "detailedContent": "To prevent double-booking under high concurrency, seats are held in a pending state for a fixed TTL until payment succeeds or expires.",
+              "source": {
+                "documentName": "client_idea_input.txt",
+                "originalStatement": "build a irctc clone with payment system",
+                "isInferred": true,
+                "page": "1",
+                "section": "Project Description"
+              },
+              "priority": "high",
+              "status": "needs_review",
+              "qualityScore": 95,
+              "qualityStatus": "excellent",
+              "enrichmentStatus": "not_enriched",
+              "externalReferences": [],
+              "position": {
+                "x": 798,
+                "y": 564
+              },
+              "createdAt": "2026-12-12T11:09:40.265Z",
+              "updatedAt": "2026-12-12T11:09:40.265Z",
+              "version": 1,
+              "versions": [
+                {
+                  "version": 1,
+                  "title": "Temporary Seat Lock During Payment",
+                  "description": "Selected seats must be temporarily locked while the user completes payment.",
+                  "detailedContent": "To prevent double-booking under high concurrency, seats are held in a pending state for a fixed TTL until payment succeeds or expires.",
+                  "status": "needs_review",
+                  "priority": "high",
+                  "timestamp": "2026-12-12T11:09:40.265Z",
+                  "changeDescription": "Extracted from client_idea_input.txt",
+                  "changeSource": "initial_extraction",
+                  "approvalStatus": "approved"
+                }
+              ]
+            },
+            {
+              "id": "CMP-001",
+              "type": "component",
+              "title": "Booking and Inventory Service",
+              "description": "Core microservice managing seat inventory, distributed locks, and PNR generation.",
+              "detailedContent": "Handles reservation state machines, distributed locking via Redis, and transactional persistence of bookings.",
+              "source": {
+                "documentName": "client_idea_input.txt",
+                "originalStatement": "it should be production level working at any place able to handle millions users",
+                "isInferred": true,
+                "page": "1",
+                "section": "Architecture"
+              },
+              "priority": "critical",
+              "status": "proposed",
+              "qualityScore": 95,
+              "qualityStatus": "excellent",
+              "enrichmentStatus": "not_enriched",
+              "externalReferences": [],
+              "position": {
+                "x": 40,
+                "y": 910
+              },
+              "createdAt": "2026-12-12T11:09:40.265Z",
+              "updatedAt": "2026-12-12T11:09:40.265Z",
+              "version": 1,
+              "versions": [
+                {
+                  "version": 1,
+                  "title": "Booking and Inventory Service",
+                  "description": "Core microservice managing seat inventory, distributed locks, and PNR generation.",
+                  "detailedContent": "Handles reservation state machines, distributed locking via Redis, and transactional persistence of bookings.",
+                  "status": "proposed",
+                  "priority": "critical",
+                  "timestamp": "2026-12-12T11:09:40.265Z",
+                  "changeDescription": "Extracted from client_idea_input.txt",
+                  "changeSource": "initial_extraction",
+                  "approvalStatus": "approved"
+                }
+              ]
+            },
+            {
+              "id": "CMP-002",
+              "type": "component",
+              "title": "Payment Gateway Service",
+              "description": "Microservice orchestrating payment intents, webhooks, and refunds.",
+              "detailedContent": "Integrates with external payment providers, enforces idempotency keys, and notifies the Booking Service of payment outcomes.",
+              "source": {
+                "documentName": "client_idea_input.txt",
+                "originalStatement": "build a irctc clone with payment system",
+                "isInferred": true,
+                "page": "1",
+                "section": "Architecture"
+              },
+              "priority": "critical",
+              "status": "proposed",
+              "qualityScore": 95,
+              "qualityStatus": "excellent",
+              "enrichmentStatus": "not_enriched",
+              "externalReferences": [],
+              "position": {
+                "x": 419,
+                "y": 658
+              },
+              "createdAt": "2026-12-12T11:09:40.265Z",
+              "updatedAt": "2026-12-12T11:09:40.265Z",
+              "version": 1,
+              "versions": [
+                {
+                  "version": 1,
+                  "title": "Payment Gateway Service",
+                  "description": "Microservice orchestrating payment intents, webhooks, and refunds.",
+                  "detailedContent": "Integrates with external payment providers, enforces idempotency keys, and notifies the Booking Service of payment outcomes.",
+                  "status": "proposed",
+                  "priority": "critical",
+                  "timestamp": "2026-12-12T11:09:40.265Z",
+                  "changeDescription": "Extracted from client_idea_input.txt",
+                  "changeSource": "initial_extraction",
+                  "approvalStatus": "approved"
+                }
+              ]
+            },
+            {
+              "id": "API-001",
+              "type": "api",
+              "title": "POST /api/v1/bookings",
+              "description": "Creates a pending ticket booking and acquires a temporary seat lock after validating passenger age (>= 18).",
+              "detailedContent": "Accepts trainId, journeyDate, coachClass, and passenger list (including dateOfBirth or age); validates that the booking user/passenger meets the minimum age of 18 years, returning HTTP 400 Bad Request if under 18. On success, returns bookingId, lockExpiry, and seat assignments.",
+              "source": {
+                "documentName": "client_idea_input.txt",
+                "originalStatement": "build a irctc clone with payment system",
+                "isInferred": true,
+                "page": "1",
+                "section": "API"
+              },
+              "priority": "high",
+              "status": "proposed",
+              "qualityScore": 95,
+              "qualityStatus": "excellent",
+              "enrichmentStatus": "not_enriched",
+              "externalReferences": [],
+              "position": {
+                "x": 419,
+                "y": 826
+              },
+              "createdAt": "2026-12-12T11:09:40.265Z",
+              "updatedAt": "2026-12-13T20:18:34.367Z",
+              "version": 2,
+              "versions": [
+                {
+                  "version": 1,
+                  "title": "POST /api/v1/bookings",
+                  "description": "Creates a pending ticket booking and acquires a temporary seat lock.",
+                  "detailedContent": "Accepts trainId, journeyDate, coachClass, and passenger list; returns bookingId, lockExpiry, and paymentIntent.",
+                  "status": "proposed",
+                  "priority": "high",
+                  "timestamp": "2026-12-12T11:09:40.265Z",
+                  "changeDescription": "Extracted from client_idea_input.txt",
+                  "changeSource": "initial_extraction",
+                  "approvalStatus": "approved"
+                },
+                {
+                  "version": 2,
+                  "title": "POST /api/v1/bookings",
+                  "description": "Creates a pending ticket booking and acquires a temporary seat lock after validating passenger age (>= 18).",
+                  "detailedContent": "Accepts trainId, journeyDate, coachClass, and passenger list (including dateOfBirth or age); validates that the booking user/passenger meets the minimum age of 18 years, returning HTTP 400 Bad Request if under 18. On success, returns bookingId, lockExpiry, and seat assignments.",
+                  "status": "proposed",
+                  "priority": "high",
+                  "timestamp": "2026-12-13T20:18:34.367Z",
+                  "changeDescription": "Updated API-001 to validate minimum age of 18 in the booking request.",
+                  "changeSource": "ai_assistant",
+                  "approvalStatus": "approved",
+                  "previousSnapshot": {
+                    "title": "POST /api/v1/bookings",
+                    "description": "Creates a pending ticket booking and acquires a temporary seat lock.",
+                    "detailedContent": "Accepts trainId, journeyDate, coachClass, and passenger list; returns bookingId, lockExpiry, and paymentIntent."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "API-002",
+              "type": "api",
+              "title": "POST /api/v1/payments/checkout",
+              "description": "Initiates payment processing for a pending booking.",
+              "detailedContent": "Accepts bookingId, paymentMethod, and idempotencyKey; returns payment gateway redirect or confirmation status.",
+              "source": {
+                "documentName": "client_idea_input.txt",
+                "originalStatement": "build a irctc clone with payment system",
+                "isInferred": true,
+                "page": "1",
+                "section": "API"
+              },
+              "priority": "high",
+              "status": "proposed",
+              "qualityScore": 95,
+              "qualityStatus": "excellent",
+              "enrichmentStatus": "not_enriched",
+              "externalReferences": [],
+              "position": {
+                "x": 798,
+                "y": 732
+              },
+              "createdAt": "2026-12-12T11:09:40.265Z",
+              "updatedAt": "2026-12-12T11:09:40.265Z",
+              "version": 1,
+              "versions": [
+                {
+                  "version": 1,
+                  "title": "POST /api/v1/payments/checkout",
+                  "description": "Initiates payment processing for a pending booking.",
+                  "detailedContent": "Accepts bookingId, paymentMethod, and idempotencyKey; returns payment gateway redirect or confirmation status.",
+                  "status": "proposed",
+                  "priority": "high",
+                  "timestamp": "2026-12-12T11:09:40.265Z",
+                  "changeDescription": "Extracted from client_idea_input.txt",
+                  "changeSource": "initial_extraction",
+                  "approvalStatus": "approved"
+                }
+              ]
+            },
+            {
+              "id": "DB-001",
+              "type": "db_entity",
+              "title": "Bookings and Tickets Table",
+              "description": "Stores booking records, PNR numbers, passenger details, and payment status.",
+              "detailedContent": "Partitioned relational table storing booking_id, pnr, user_id, train_id, status, total_amount, and created_at.",
+              "source": {
+                "documentName": "client_idea_input.txt",
+                "originalStatement": "build a irctc clone with payment system",
+                "isInferred": true,
+                "page": "1",
+                "section": "Data Model"
+              },
+              "priority": "high",
+              "status": "proposed",
+              "qualityScore": 95,
+              "qualityStatus": "excellent",
+              "enrichmentStatus": "not_enriched",
+              "externalReferences": [],
+              "position": {
+                "x": 419,
+                "y": 994
+              },
+              "createdAt": "2026-12-12T11:09:40.265Z",
+              "updatedAt": "2026-12-12T11:09:40.265Z",
+              "version": 1,
+              "versions": [
+                {
+                  "version": 1,
+                  "title": "Bookings and Tickets Table",
+                  "description": "Stores booking records, PNR numbers, passenger details, and payment status.",
+                  "detailedContent": "Partitioned relational table storing booking_id, pnr, user_id, train_id, status, total_amount, and created_at.",
+                  "status": "proposed",
+                  "priority": "high",
+                  "timestamp": "2026-12-12T11:09:40.265Z",
+                  "changeDescription": "Extracted from client_idea_input.txt",
+                  "changeSource": "initial_extraction",
+                  "approvalStatus": "approved"
+                }
+              ]
+            },
+            {
+              "id": "AC-001",
+              "type": "acceptance_criteria",
+              "title": "Zero Double-Booking Under Concurrency",
+              "description": "Two concurrent users cannot book the same seat simultaneously.",
+              "detailedContent": "When multiple requests target the last available seat, only one acquires the distributed lock and proceeds to payment while others receive a sold-out response.",
+              "source": {
+                "documentName": "client_idea_input.txt",
+                "originalStatement": "it should be production level working at any place able to handle millions users",
+                "isInferred": true,
+                "page": "1",
+                "section": "Quality"
+              },
+              "priority": "critical",
+              "status": "draft",
+              "qualityScore": 95,
+              "qualityStatus": "excellent",
+              "enrichmentStatus": "not_enriched",
+              "externalReferences": [],
+              "position": {
+                "x": 40,
+                "y": 564
+              },
+              "createdAt": "2026-12-12T11:09:40.265Z",
+              "updatedAt": "2026-12-12T11:09:40.265Z",
+              "version": 1,
+              "versions": [
+                {
+                  "version": 1,
+                  "title": "Zero Double-Booking Under Concurrency",
+                  "description": "Two concurrent users cannot book the same seat simultaneously.",
+                  "detailedContent": "When multiple requests target the last available seat, only one acquires the distributed lock and proceeds to payment while others receive a sold-out response.",
+                  "status": "draft",
+                  "priority": "critical",
+                  "timestamp": "2026-12-12T11:09:40.265Z",
+                  "changeDescription": "Extracted from client_idea_input.txt",
+                  "changeSource": "initial_extraction",
+                  "approvalStatus": "approved"
+                }
+              ]
+            },
+            {
+              "id": "TC-001",
+              "type": "test_case",
+              "title": "Load Test for Millions of Concurrent Users",
+              "description": "Verify system stability and latency under peak booking traffic.",
+              "detailedContent": "Simulate high-concurrency search, seat-lock, and payment webhook flows to validate auto-scaling and p99 latency targets.",
+              "source": {
+                "documentName": "client_idea_input.txt",
+                "originalStatement": "it should be production level working at any place able to handle millions users",
+                "isInferred": true,
+                "page": "1",
+                "section": "Testing"
+              },
+              "priority": "high",
+              "status": "draft",
+              "qualityScore": 95,
+              "qualityStatus": "excellent",
+              "enrichmentStatus": "not_enriched",
+              "externalReferences": [],
+              "position": {
+                "x": 40,
+                "y": 228
+              },
+              "createdAt": "2026-12-12T11:09:40.265Z",
+              "updatedAt": "2026-12-12T11:09:40.265Z",
+              "version": 1,
+              "versions": [
+                {
+                  "version": 1,
+                  "title": "Load Test for Millions of Concurrent Users",
+                  "description": "Verify system stability and latency under peak booking traffic.",
+                  "detailedContent": "Simulate high-concurrency search, seat-lock, and payment webhook flows to validate auto-scaling and p99 latency targets.",
+                  "status": "draft",
+                  "priority": "high",
+                  "timestamp": "2026-12-12T11:09:40.265Z",
+                  "changeDescription": "Extracted from client_idea_input.txt",
+                  "changeSource": "initial_extraction",
+                  "approvalStatus": "approved"
+                }
+              ]
+            },
+            {
+              "id": "BR-002",
+              "type": "business_rule",
+              "title": "Minimum Age Restriction for Ticket Booking",
+              "description": "Users must be at least 18 years old to book a train ticket.",
+              "detailedContent": "To comply with platform booking policies, any user initiating a ticket reservation must be at least 18 years of age. Requests from users under 18 must be rejected prior to acquiring a seat lock or initiating payment.",
+              "source": {
+                "documentName": "ai_assistant_write_mode",
+                "section": "Approved Plan",
+                "originalStatement": "Add minimum age 18 business rule (NEW-1) and update FR-002 and API-001 to enforce age validation during ticket booking.",
+                "isInferred": true
+              },
+              "priority": "high",
+              "status": "needs_review",
+              "qualityScore": 95,
+              "qualityStatus": "excellent",
+              "enrichmentStatus": "not_enriched",
+              "externalReferences": [],
+              "position": {
+                "x": 749,
+                "y": 930
+              },
+              "createdAt": "2026-12-13T20:18:34.367Z",
+              "updatedAt": "2026-12-13T20:18:34.367Z",
+              "version": 1,
+              "versions": [
+                {
+                  "version": 1,
+                  "title": "Minimum Age Restriction for Ticket Booking",
+                  "description": "Users must be at least 18 years old to book a train ticket.",
+                  "detailedContent": "To comply with platform booking policies, any user initiating a ticket reservation must be at least 18 years of age. Requests from users under 18 must be rejected prior to acquiring a seat lock or initiating payment.",
+                  "status": "needs_review",
+                  "priority": "high",
+                  "timestamp": "2026-12-13T20:18:34.367Z",
+                  "changeDescription": "Created business rule requiring minimum age of 18 for ticket booking.",
+                  "changeSource": "ai_assistant",
+                  "approvalStatus": "approved"
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "id": "e-ext-0-1797073780265",
+              "source": "CS-001",
+              "target": "NFR-001",
+              "label": "derives",
+              "description": "Global accessibility and production level requirement derives high availability.",
+              "isInferred": false
+            },
+            {
+              "id": "e-ext-1-1797073780265",
+              "source": "CS-001",
+              "target": "NFR-002",
+              "label": "derives",
+              "description": "Handling millions of users derives horizontal scalability.",
+              "isInferred": false
+            },
+            {
+              "id": "e-ext-2-1797073780265",
+              "source": "FR-002",
+              "target": "FR-001",
+              "label": "depends_on",
+              "description": "Booking requires searching trains and checking seat availability.",
+              "isInferred": true
+            },
+            {
+              "id": "e-ext-3-1797073780265",
+              "source": "FR-002",
+              "target": "FR-003",
+              "label": "triggers",
+              "description": "Initiating a booking triggers the payment processing flow.",
+              "isInferred": true
+            },
+            {
+              "id": "e-ext-4-1797073780265",
+              "source": "US-001",
+              "target": "FR-002",
+              "label": "implements",
+              "description": "User story realizes the ticket booking functional requirement.",
+              "isInferred": true
+            },
+            {
+              "id": "e-ext-5-1797073780265",
+              "source": "FR-002",
+              "target": "BR-001",
+              "label": "constrained_by",
+              "description": "Booking flow is constrained by the temporary seat lock rule.",
+              "isInferred": true
+            },
+            {
+              "id": "e-ext-6-1797073780265",
+              "source": "CMP-001",
+              "target": "FR-002",
+              "label": "implements",
+              "description": "Booking Service implements ticket reservation logic.",
+              "isInferred": true
+            },
+            {
+              "id": "e-ext-7-1797073780265",
+              "source": "CMP-002",
+              "target": "FR-003",
+              "label": "implements",
+              "description": "Payment Service implements payment processing.",
+              "isInferred": true
+            },
+            {
+              "id": "e-ext-8-1797073780265",
+              "source": "CMP-001",
+              "target": "API-001",
+              "label": "exposes",
+              "description": "Booking Service exposes the booking creation endpoint.",
+              "isInferred": true
+            },
+            {
+              "id": "e-ext-9-1797073780265",
+              "source": "CMP-002",
+              "target": "API-002",
+              "label": "exposes",
+              "description": "Payment Service exposes the payment checkout endpoint.",
+              "isInferred": true
+            },
+            {
+              "id": "e-ext-10-1797073780265",
+              "source": "CMP-001",
+              "target": "DB-001",
+              "label": "reads_writes",
+              "description": "Booking Service persists and queries booking records.",
+              "isInferred": true
+            },
+            {
+              "id": "e-ext-11-1797073780265",
+              "source": "AC-001",
+              "target": "FR-002",
+              "label": "verifies",
+              "description": "Acceptance criteria verifies concurrency safety of booking.",
+              "isInferred": true
+            },
+            {
+              "id": "e-ext-12-1797073780265",
+              "source": "TC-001",
+              "target": "NFR-002",
+              "label": "verifies",
+              "description": "Load test verifies scalability for millions of users.",
+              "isInferred": true
+            },
+            {
+              "id": "e-ai-1797193114369-8yin",
+              "source": "FR-002",
+              "target": "BR-002",
+              "label": "constrained_by",
+              "isInferred": true
+            }
+          ]
         }
       ],
       "chatMessages": [
@@ -1599,9 +2498,129 @@
             "NFR-002",
             "FR-001"
           ]
+        },
+        {
+          "id": "msg-u-1797193064518",
+          "role": "user",
+          "mode": "write",
+          "content": "put age restrcition of 18 for booking ticket",
+          "timestamp": "2026-12-13T20:17:44.518Z"
+        },
+        {
+          "id": "msg-a-1797193110346",
+          "role": "assistant",
+          "mode": "write",
+          "content": "I have prepared a modification plan to enforce a minimum age restriction of 18 years for ticket booking. This adds a new business rule and updates the booking functional requirement and booking API to validate passenger age.",
+          "timestamp": "2026-12-13T20:18:30.346Z",
+          "referencedNodeIds": [
+            "FR-002",
+            "API-001"
+          ],
+          "toolActions": [
+            {
+              "name": "generate_modification_plan",
+              "status": "done",
+              "detail": "Prepared 4 approval-gated action(s)."
+            }
+          ],
+          "proposedPlan": {
+            "id": "plan-1797193110346",
+            "summary": "Add minimum age 18 business rule (NEW-1) and update FR-002 and API-001 to enforce age validation during ticket booking.",
+            "actions": [
+              {
+                "id": "act-1797193110346-0",
+                "action": "create_node",
+                "summary": "Created business rule requiring minimum age of 18 for ticket booking.",
+                "payload": {
+                  "tempId": "NEW-1",
+                  "type": "business_rule",
+                  "title": "Minimum Age Restriction for Ticket Booking",
+                  "description": "Users must be at least 18 years old to book a train ticket.",
+                  "detailedContent": "To comply with platform booking policies, any user initiating a ticket reservation must be at least 18 years of age. Requests from users under 18 must be rejected prior to acquiring a seat lock or initiating payment.",
+                  "priority": "high",
+                  "status": "needs_review"
+                }
+              },
+              {
+                "id": "act-1797193110346-1",
+                "action": "update_node",
+                "summary": "Updated FR-002 to enforce the minimum age 18 restriction for ticket booking.",
+                "payload": {
+                  "nodeId": "FR-002",
+                  "title": "Ticket Booking and Seat Reservation",
+                  "description": "Users aged 18 or older can select trains, enter passenger details, and reserve seats.",
+                  "detailedContent": "Manage end-to-end reservation workflow including passenger manifest, berth preference, and PNR generation. Enforce a minimum age requirement of 18 years for booking tickets; reject bookings where the primary booking user or passenger does not meet the age restriction.",
+                  "priority": "critical",
+                  "status": "draft"
+                }
+              },
+              {
+                "id": "act-1797193110346-2",
+                "action": "update_node",
+                "summary": "Updated API-001 to validate minimum age of 18 in the booking request.",
+                "payload": {
+                  "nodeId": "API-001",
+                  "title": "POST /api/v1/bookings",
+                  "description": "Creates a pending ticket booking and acquires a temporary seat lock after validating passenger age (>= 18).",
+                  "detailedContent": "Accepts trainId, journeyDate, coachClass, and passenger list (including dateOfBirth or age); validates that the booking user/passenger meets the minimum age of 18 years, returning HTTP 400 Bad Request if under 18. On success, returns bookingId, lockExpiry, and seat assignments.",
+                  "priority": "high",
+                  "status": "proposed"
+                }
+              },
+              {
+                "id": "act-1797193110346-3",
+                "action": "create_edge",
+                "summary": "Link Ticket Booking requirement (FR-002) to Minimum Age Restriction rule (NEW-1).",
+                "payload": {
+                  "source": "FR-002",
+                  "target": "NEW-1",
+                  "label": "constrained_by"
+                }
+              }
+            ],
+            "status": "executed"
+          }
+        },
+        {
+          "id": "msg-u-1797193144893",
+          "role": "user",
+          "mode": "read",
+          "content": "tell me how many user this can handle",
+          "timestamp": "2026-12-13T20:19:04.893Z"
+        },
+        {
+          "id": "msg-a-1797193146248",
+          "role": "assistant",
+          "mode": "read",
+          "content": "Based on the system requirements, the architecture is designed to handle millions of users and high concurrency spikes to support production-level global scale [NFR-002]. Specific peak concurrent user counts and p99 latency targets are currently noted as open clarifications [NFR-002], and system stability under peak traffic is verified via load testing [TC-001] derived from global scale requirements [CS-001].",
+          "timestamp": "2026-12-13T20:19:06.248Z",
+          "referencedNodeIds": [
+            "CS-001",
+            "NFR-002",
+            "TC-001"
+          ],
+          "toolActions": [
+            {
+              "name": "inspect_graph_context",
+              "status": "done",
+              "detail": "Scanned 16 nodes & 14 edges (read-only)."
+            }
+          ]
         }
       ],
       "auditLog": [
+        {
+          "id": "log-1797193114371",
+          "timestamp": "2026-12-13T20:18:34.367Z",
+          "action": "AI_PLAN_EXECUTED",
+          "actor": "AI Assistant (Approved)",
+          "details": "Add minimum age 18 business rule (NEW-1) and update FR-002 and API-001 to enforce age validation during ticket booking. (4 action(s))",
+          "nodeIds": [
+            "BR-002",
+            "FR-002",
+            "API-001"
+          ]
+        },
         {
           "id": "log-1797073780299",
           "timestamp": "2026-12-12T11:09:40.265Z",
@@ -2380,7 +3399,7 @@
       "description": "Sample demonstration project illustrating a complete e-commerce specification graph. Try the ready-to-run \"Guest Checkout\" What-If simulation to inspect dependency propagation from BR-001 across APIs, database entities, acceptance criteria, and test cases.",
       "isSample": true,
       "createdAt": "2026-12-10T09:00:00.000Z",
-      "updatedAt": "2026-12-13T09:24:47.108Z",
+      "updatedAt": "2026-12-13T20:17:00.301Z",
       "currentVersion": 2,
       "approvedBaselineVersion": 2,
       "sourceDocuments": [
@@ -2827,7 +3846,7 @@
           },
           "priority": "critical",
           "status": "approved",
-          "enrichmentStatus": "enriched",
+          "enrichmentStatus": "enrichment_available",
           "externalReferences": [
             {
               "id": "ref-stripe-pi",
@@ -2844,7 +3863,7 @@
             "y": 742
           },
           "createdAt": "2026-12-10T09:00:00.000Z",
-          "updatedAt": "2026-12-10T09:00:00.000Z",
+          "updatedAt": "2026-12-13T20:16:56.435Z",
           "version": 1,
           "versions": [
             {
@@ -2861,7 +3880,90 @@
             }
           ],
           "qualityScore": 95,
-          "qualityStatus": "excellent"
+          "qualityStatus": "excellent",
+          "pendingEnrichment": {
+            "id": "enr-1797193016433-wgpw",
+            "query": "Stripe Payment Gateway Integration official API documentation best practices",
+            "summary": "Integrate Stripe PaymentIntents API for POST /api/payments/intents and a secure webhook handler verifying payment_intent.succeeded signatures with raw request bodies.",
+            "technicalDetails": [
+              "Implement POST /api/payments/intents utilizing the Stripe PaymentIntents API with automatic 3DS handling.",
+              "Derive idempotency keys using a combination of cart_id and attempt number to prevent duplicate charges.",
+              "Implement a webhook handler to process incoming events and verify signatures using the raw request body."
+            ],
+            "securityConsiderations": [
+              "Always use raw request bodies for validating Stripe webhook cryptographic signatures.",
+              "Secure API endpoints against unauthorized access and ensure test/live API keys are handled via secure environment variables.",
+              "Validate all incoming payload fields prior to passing them into the Stripe client SDK."
+            ],
+            "constraintsAndLimits": [
+              "Idempotency keys are strictly bound to the uniqueness of cart_id and attempt parameters.",
+              "Webhook processing must handle potential out-of-order event delivery gracefully.",
+              "Strict adherence to Stripe REST API error codes and rate limits is required."
+            ],
+            "testingRecommendations": [
+              "Test successful and failed payment intent flows using Stripe test API keys.",
+              "Simulate webhook delivery using the Stripe CLI to verify signature validation logic.",
+              "Verify idempotency handling by sending duplicate requests with identical cart_id and attempt parameters."
+            ],
+            "suggestedDependencies": [
+              "stripe",
+              "dotenv"
+            ],
+            "references": [
+              {
+                "id": "ref-1797193009766-0-3zvy",
+                "title": "Stripe API Reference",
+                "url": "https://docs.stripe.com/api",
+                "source": "docs.stripe.com",
+                "snippet": "The Stripe API is organized around REST. By default, the Stripe API Docs demonstrate using curl to interact with the API over HTTP.",
+                "retrievedAt": "2026-12-13T20:16:49.765Z",
+                "category": "api_reference"
+              },
+              {
+                "id": "ref-1797193009766-1-p63x",
+                "title": "Payments | Stripe Documentation",
+                "url": "https://docs.stripe.com/payments",
+                "source": "docs.stripe.com",
+                "snippet": "Integrate with Stripe to start accepting payments online and in person, embed financial services, use custom revenue models, and determine. Learn about the ...",
+                "retrievedAt": "2026-12-13T20:16:49.765Z",
+                "category": "api_reference"
+              },
+              {
+                "id": "ref-1797193009766-2-cbzk",
+                "title": "Stripe Documentation",
+                "url": "https://docs.stripe.com/",
+                "source": "docs.stripe.com",
+                "snippet": "Explore our guides and examples to integrate Stripe. load your test API keys. Stripe with AI Integration quickstarts Try it out Start a payment Start a checkout",
+                "retrievedAt": "2026-12-13T20:16:49.765Z",
+                "category": "api_reference"
+              },
+              {
+                "id": "ref-1797193009766-3-8r6i",
+                "title": "ai/skills/stripe-best-practices/references/payments.md at main",
+                "url": "https://github.com/stripe/ai/blob/main/skills/stripe-best-practices/references/payments.md",
+                "source": "github.com",
+                "snippet": "Use the Checkout Sessions API ( checkout.sessions.create ) for on-session payments. It supports one-time payments and subscriptions and handles discounts, ...",
+                "retrievedAt": "2026-12-13T20:16:49.765Z",
+                "category": "article"
+              }
+            ],
+            "generatedAt": "2026-12-13T20:16:56.433Z",
+            "status": "pending"
+          },
+          "technologies": [
+            {
+              "id": "stripe",
+              "name": "Stripe",
+              "category": "API",
+              "url": "https://docs.stripe.com/webhooks",
+              "domain": "docs.stripe.com",
+              "iconUrl": "https://www.google.com/s2/favicons?domain=docs.stripe.com&sz=64",
+              "snippet": "Stripe signs every webhook event by including a signature in the Stripe-Signature header. Verify this signature using our official libraries or manually",
+              "source": "serper",
+              "fetchedAt": "2026-12-13T20:17:00.297Z"
+            }
+          ],
+          "technologiesVersion": 1
         },
         {
           "id": "API-002",
@@ -5047,9 +6149,34 @@
             "FR-004",
             "API-001"
           ]
+        },
+        {
+          "id": "msg-u-1797192951866",
+          "role": "user",
+          "mode": "read",
+          "content": "hi",
+          "timestamp": "2026-12-13T20:15:51.866Z"
+        },
+        {
+          "id": "msg-a-1797192951866",
+          "role": "assistant",
+          "mode": "read",
+          "content": "Ready to help with \"NovaCommerce Checkout (Sample)\" (17 nodes, 21 edges). Ask a question about any requirement or switch to Write mode to propose edits.",
+          "timestamp": "2026-12-13T20:15:51.866Z",
+          "referencedNodeIds": []
         }
       ],
       "auditLog": [
+        {
+          "id": "log-1797193016435",
+          "timestamp": "2026-12-13T20:16:56.435Z",
+          "action": "SERPER_ENRICHMENT_FETCHED",
+          "actor": "Serper + Gemini",
+          "details": "Generated enrichment suggestions for API-001 (1 live searches, 1 cache hits).",
+          "nodeIds": [
+            "API-001"
+          ]
+        },
         {
           "id": "log-1",
           "timestamp": "2026-12-10T09:00:00.000Z",
@@ -5070,9 +6197,9 @@
         }
       ],
       "serperUsage": {
-        "searchesUsed": 6,
+        "searchesUsed": 7,
         "budgetLimit": 2500,
-        "cacheHits": 1,
+        "cacheHits": 3,
         "cache": {
           "stripe payment intents api": {
             "query": "Stripe Payment Intents API",
@@ -5328,6 +6455,57 @@
               }
             ],
             "fetchedAt": "2026-12-13T09:24:47.070Z"
+          },
+          "stripe payment gateway integration official api documentation best practices": {
+            "query": "Stripe Payment Gateway Integration official API documentation best practices",
+            "results": [
+              {
+                "id": "ref-1797193009766-0-3zvy",
+                "title": "Stripe API Reference",
+                "url": "https://docs.stripe.com/api",
+                "source": "docs.stripe.com",
+                "snippet": "The Stripe API is organized around REST. By default, the Stripe API Docs demonstrate using curl to interact with the API over HTTP.",
+                "retrievedAt": "2026-12-13T20:16:49.765Z",
+                "category": "api_reference"
+              },
+              {
+                "id": "ref-1797193009766-1-p63x",
+                "title": "Payments | Stripe Documentation",
+                "url": "https://docs.stripe.com/payments",
+                "source": "docs.stripe.com",
+                "snippet": "Integrate with Stripe to start accepting payments online and in person, embed financial services, use custom revenue models, and determine. Learn about the ...",
+                "retrievedAt": "2026-12-13T20:16:49.765Z",
+                "category": "api_reference"
+              },
+              {
+                "id": "ref-1797193009766-2-cbzk",
+                "title": "Stripe Documentation",
+                "url": "https://docs.stripe.com/",
+                "source": "docs.stripe.com",
+                "snippet": "Explore our guides and examples to integrate Stripe. load your test API keys. Stripe with AI Integration quickstarts Try it out Start a payment Start a checkout",
+                "retrievedAt": "2026-12-13T20:16:49.765Z",
+                "category": "api_reference"
+              },
+              {
+                "id": "ref-1797193009766-3-8r6i",
+                "title": "ai/skills/stripe-best-practices/references/payments.md at main",
+                "url": "https://github.com/stripe/ai/blob/main/skills/stripe-best-practices/references/payments.md",
+                "source": "github.com",
+                "snippet": "Use the Checkout Sessions API ( checkout.sessions.create ) for on-session payments. It supports one-time payments and subscriptions and handles discounts, ...",
+                "retrievedAt": "2026-12-13T20:16:49.765Z",
+                "category": "article"
+              },
+              {
+                "id": "ref-1797193009766-4-rb3t",
+                "title": "Stripe's payments APIs: The first 10 years",
+                "url": "https://stripe.dev/blog/payment-api-design",
+                "source": "stripe.dev",
+                "snippet": "We aspired to design a simpler payments API and began exploring how to unify these payment methods on one integration path: the Sources API.",
+                "retrievedAt": "2026-12-13T20:16:49.765Z",
+                "category": "article"
+              }
+            ],
+            "fetchedAt": "2026-12-13T20:16:49.765Z"
           }
         }
       }

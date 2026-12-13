@@ -53,6 +53,60 @@
         "fetchedAt": "2026-12-13T09:24:47.070Z"
       },
       "updatedAt": 1797153887071
+    },
+    "stripe payment gateway integration official api documentation best practices": {
+      "value": {
+        "query": "Stripe Payment Gateway Integration official API documentation best practices",
+        "results": [
+          {
+            "id": "ref-1797193009766-0-3zvy",
+            "title": "Stripe API Reference",
+            "url": "https://docs.stripe.com/api",
+            "source": "docs.stripe.com",
+            "snippet": "The Stripe API is organized around REST. By default, the Stripe API Docs demonstrate using curl to interact with the API over HTTP.",
+            "retrievedAt": "2026-12-13T20:16:49.765Z",
+            "category": "api_reference"
+          },
+          {
+            "id": "ref-1797193009766-1-p63x",
+            "title": "Payments | Stripe Documentation",
+            "url": "https://docs.stripe.com/payments",
+            "source": "docs.stripe.com",
+            "snippet": "Integrate with Stripe to start accepting payments online and in person, embed financial services, use custom revenue models, and determine. Learn about the ...",
+            "retrievedAt": "2026-12-13T20:16:49.765Z",
+            "category": "api_reference"
+          },
+          {
+            "id": "ref-1797193009766-2-cbzk",
+            "title": "Stripe Documentation",
+            "url": "https://docs.stripe.com/",
+            "source": "docs.stripe.com",
+            "snippet": "Explore our guides and examples to integrate Stripe. load your test API keys. Stripe with AI Integration quickstarts Try it out Start a payment Start a checkout",
+            "retrievedAt": "2026-12-13T20:16:49.765Z",
+            "category": "api_reference"
+          },
+          {
+            "id": "ref-1797193009766-3-8r6i",
+            "title": "ai/skills/stripe-best-practices/references/payments.md at main",
+            "url": "https://github.com/stripe/ai/blob/main/skills/stripe-best-practices/references/payments.md",
+            "source": "github.com",
+            "snippet": "Use the Checkout Sessions API ( checkout.sessions.create ) for on-session payments. It supports one-time payments and subscriptions and handles discounts, ...",
+            "retrievedAt": "2026-12-13T20:16:49.765Z",
+            "category": "article"
+          },
+          {
+            "id": "ref-1797193009766-4-rb3t",
+            "title": "Stripe's payments APIs: The first 10 years",
+            "url": "https://stripe.dev/blog/payment-api-design",
+            "source": "stripe.dev",
+            "snippet": "We aspired to design a simpler payments API and began exploring how to unify these payment methods on one integration path: the Sources API.",
+            "retrievedAt": "2026-12-13T20:16:49.765Z",
+            "category": "article"
+          }
+        ],
+        "fetchedAt": "2026-12-13T20:16:49.765Z"
+      },
+      "updatedAt": 1797193012791
     }
   },
   "techIdentify": {
@@ -68,6 +122,79 @@
     }
   },
   "nodeQueries": {},
-  "enrichments": {},
+  "enrichments": {
+    "4i0heq": {
+      "value": {
+        "id": "enr-1797193016433-wgpw",
+        "query": "Stripe Payment Gateway Integration official API documentation best practices",
+        "summary": "Integrate Stripe PaymentIntents API for POST /api/payments/intents and a secure webhook handler verifying payment_intent.succeeded signatures with raw request bodies.",
+        "technicalDetails": [
+          "Implement POST /api/payments/intents utilizing the Stripe PaymentIntents API with automatic 3DS handling.",
+          "Derive idempotency keys using a combination of cart_id and attempt number to prevent duplicate charges.",
+          "Implement a webhook handler to process incoming events and verify signatures using the raw request body."
+        ],
+        "securityConsiderations": [
+          "Always use raw request bodies for validating Stripe webhook cryptographic signatures.",
+          "Secure API endpoints against unauthorized access and ensure test/live API keys are handled via secure environment variables.",
+          "Validate all incoming payload fields prior to passing them into the Stripe client SDK."
+        ],
+        "constraintsAndLimits": [
+          "Idempotency keys are strictly bound to the uniqueness of cart_id and attempt parameters.",
+          "Webhook processing must handle potential out-of-order event delivery gracefully.",
+          "Strict adherence to Stripe REST API error codes and rate limits is required."
+        ],
+        "testingRecommendations": [
+          "Test successful and failed payment intent flows using Stripe test API keys.",
+          "Simulate webhook delivery using the Stripe CLI to verify signature validation logic.",
+          "Verify idempotency handling by sending duplicate requests with identical cart_id and attempt parameters."
+        ],
+        "suggestedDependencies": [
+          "stripe",
+          "dotenv"
+        ],
+        "references": [
+          {
+            "id": "ref-1797193009766-0-3zvy",
+            "title": "Stripe API Reference",
+            "url": "https://docs.stripe.com/api",
+            "source": "docs.stripe.com",
+            "snippet": "The Stripe API is organized around REST. By default, the Stripe API Docs demonstrate using curl to interact with the API over HTTP.",
+            "retrievedAt": "2026-12-13T20:16:49.765Z",
+            "category": "api_reference"
+          },
+          {
+            "id": "ref-1797193009766-1-p63x",
+            "title": "Payments | Stripe Documentation",
+            "url": "https://docs.stripe.com/payments",
+            "source": "docs.stripe.com",
+            "snippet": "Integrate with Stripe to start accepting payments online and in person, embed financial services, use custom revenue models, and determine. Learn about the ...",
+            "retrievedAt": "2026-12-13T20:16:49.765Z",
+            "category": "api_reference"
+          },
+          {
+            "id": "ref-1797193009766-2-cbzk",
+            "title": "Stripe Documentation",
+            "url": "https://docs.stripe.com/",
+            "source": "docs.stripe.com",
+            "snippet": "Explore our guides and examples to integrate Stripe. load your test API keys. Stripe with AI Integration quickstarts Try it out Start a payment Start a checkout",
+            "retrievedAt": "2026-12-13T20:16:49.765Z",
+            "category": "api_reference"
+          },
+          {
+            "id": "ref-1797193009766-3-8r6i",
+            "title": "ai/skills/stripe-best-practices/references/payments.md at main",
+            "url": "https://github.com/stripe/ai/blob/main/skills/stripe-best-practices/references/payments.md",
+            "source": "github.com",
+            "snippet": "Use the Checkout Sessions API ( checkout.sessions.create ) for on-session payments. It supports one-time payments and subscriptions and handles discounts, ...",
+            "retrievedAt": "2026-12-13T20:16:49.765Z",
+            "category": "article"
+          }
+        ],
+        "generatedAt": "2026-12-13T20:16:56.433Z",
+        "status": "pending"
+      },
+      "updatedAt": 1797193016434
+    }
+  },
   "fingerprints": {}
 }
