@@ -74,9 +74,6 @@ Ingest  →  Extract  →  Clarify  →  Enrich  →  Validate  →  Simulate  �
 
 ---
 
-### Screenshots
-
-<img width="1910" height="1004" alt="{2380D969-3FB9-4FBE-86D9-61056B1F9D86}" src="https://github.com/user-attachments/assets/c5095725-d5db-4ed9-8ec1-8f186017034e" />
 
 
 ---
