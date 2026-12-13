@@ -4,8 +4,8 @@
 
 
 
-
 <p align="center"><img width="32" height="32" alt="image" src="https://github.com" align="absmiddle" /> <b>Vision2Build — AI-Powered Living Software Specification Platform</b></p>
+
 
 
 ---
@@ -119,6 +119,5 @@ npm run dev
 
 App runs at `http://localhost:3000`.
 
-
-<img width="1714" height="918" alt="image" src="https://github.com/user-attachments/assets/bfd21f66-a512-44ed-b3d7-6e6e959dfb9c" />
+<img width="1912" height="239" alt="image" src="https://github.com/user-attachments/assets/605de607-805f-4927-974a-2ca32ffe050b" />
 
