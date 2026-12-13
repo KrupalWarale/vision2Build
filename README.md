@@ -1,6 +1,5 @@
 
 
-https://github.com/user-attachments/assets/61d9f4d8-83cc-4e1b-9490-a003371f52f5
 
 <div align="center">
 
@@ -43,6 +42,7 @@ Software specifications usually live in scattered PDFs, docs, and chat threadsâ€
 
 
 
+https://github.com/user-attachments/assets/61d9f4d8-83cc-4e1b-9490-a003371f52f5
 
 ---
 
