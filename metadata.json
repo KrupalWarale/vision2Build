@@ -1,0 +1,8 @@
+{
+  "name": "Remix Vision2Build",
+  "description": "AI-powered living software specification platform with interactive dependency graph, Serper knowledge enrichment, quality validation, what-if impact simulation, version control, and blueprint export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

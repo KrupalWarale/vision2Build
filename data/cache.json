@@ -1,0 +1,73 @@
+{
+  "serper": {
+    "stripe paymentintents api documentation webhook signatures": {
+      "value": {
+        "query": "Stripe PaymentIntents API documentation webhook signatures",
+        "results": [
+          {
+            "id": "ref-1797153887071-0-55ef",
+            "title": "Receive Stripe events in your webhook endpoint",
+            "url": "https://docs.stripe.com/webhooks",
+            "source": "docs.stripe.com",
+            "snippet": "Stripe signs every webhook event by including a signature in the Stripe-Signature header. Verify this signature using our official libraries or manually",
+            "retrievedAt": "2026-12-13T09:24:47.070Z",
+            "category": "api_reference"
+          },
+          {
+            "id": "ref-1797153887071-1-ulzi",
+            "title": "Manage webhook endpoints",
+            "url": "https://docs.stripe.com/events/manage-webhook-endpoints",
+            "source": "docs.stripe.com",
+            "snippet": "Verify the webhook signature before checking whether you've already processed the event. If you have, skip it and return a 200 response to stop further retries.",
+            "retrievedAt": "2026-12-13T09:24:47.070Z",
+            "category": "api_reference"
+          },
+          {
+            "id": "ref-1797153887071-2-8csx",
+            "title": "Set up and deploy a webhook",
+            "url": "https://docs.stripe.com/webhooks/quickstart",
+            "source": "docs.stripe.com",
+            "snippet": "Learn how to set up and deploy a webhook endpoint to listen to events from Stripe. Use a webhook endpoint for post-payment commerce events such as sending ...",
+            "retrievedAt": "2026-12-13T09:24:47.070Z",
+            "category": "api_reference"
+          },
+          {
+            "id": "ref-1797153887071-3-b42a",
+            "title": "The PaymentIntent object v1",
+            "url": "https://docs.stripe.com/api/payment_intents/object",
+            "source": "docs.stripe.com",
+            "snippet": "Webhooks Webhook Endpoints. PaymentIntent will accept redirect-based payment methods. This PaymentIntent will accept redirect-based payment methods. Used for ...",
+            "retrievedAt": "2026-12-13T09:24:47.070Z",
+            "category": "api_reference"
+          },
+          {
+            "id": "ref-1797153887071-4-4fjh",
+            "title": "Types of events v1",
+            "url": "https://docs.stripe.com/api/events/types",
+            "source": "docs.stripe.com",
+            "snippet": "Stripe creates event types marked as Selection required only when at least one webhook is listening for it. A webhook set to listen to all events doesn't ...",
+            "retrievedAt": "2026-12-13T09:24:47.070Z",
+            "category": "api_reference"
+          }
+        ],
+        "fetchedAt": "2026-12-13T09:24:47.070Z"
+      },
+      "updatedAt": 1797153887071
+    }
+  },
+  "techIdentify": {
+    "z7sltf": {
+      "value": [
+        {
+          "name": "Stripe",
+          "category": "API",
+          "searchQuery": "Stripe PaymentIntents API documentation webhook signatures"
+        }
+      ],
+      "updatedAt": 1797153885506
+    }
+  },
+  "nodeQueries": {},
+  "enrichments": {},
+  "fingerprints": {}
+}
