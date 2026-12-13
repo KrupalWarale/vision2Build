@@ -12,7 +12,11 @@
 
 <br>
 
-<a href="https://vision-2-build.vercel.app/"><img src="https://img.shields.io/badge/EXPLORE_LIVE_DEMO-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo"></a>
+<br><br>
+
+<a href="https://vision-2-build.vercel.app/">Explore the Live Demo</a>
+
+<br><br>
 
 <br><br>
 
@@ -240,11 +244,7 @@ The application runs at:
 
 <strong>Vision2Build</strong>
 
-<br><br>
 
-<a href="https://vision-2-build.vercel.app/">Explore the Live Demo</a>
-
-<br><br>
 
 <sub>Transforming requirements into engineering clarity.</sub>
 
