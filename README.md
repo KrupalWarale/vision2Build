@@ -31,11 +31,7 @@ Software requirements are often scattered across documents, PDFs and conversatio
 
 **The result:** Miscommunication, incomplete specifications and unexpected implementation issues.
 
-<div align="center">
 
-<img width="100%" src="https://github.com/user-attachments/assets/554c3a75-1a2e-4fd6-9891-08a92fdba8c6" alt="Software specification problem visualization">
-
-</div>
 
 ## 02 — The Solution
 
@@ -237,8 +233,6 @@ The application runs at:
 <img width="100%" src="https://github.com/user-attachments/assets/6af42766-a193-466e-92f4-12a7fd5cca8a" alt="Vision2Build application interface">
 
 <br>
-
-<sub>Interactive workspace and specification graph</sub>
 
 </div>
 
