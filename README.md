@@ -12,21 +12,11 @@ Transform raw product requirements into interactive, validated engineering bluep
 
 \<br/>
 
-\<a href="[https://vision-2-build.vercel.app/](https://vision-2-build.vercel.app/)">
-&#x20; \<img src="[https://img.shields.io/badge/LIVE_DEMO-2563EB?style=for-the-badge&logo=vercel&logoColor=white](https://img.shields.io/badge/LIVE_DEMO-2563EB?style=for-the-badge\&logo=vercel\&logoColor=white)" alt="Live Demo"/>
-\</a>
-\<a href="[https://github.com/KrupalWarale](https://github.com/KrupalWarale)">
-&#x20; \<img src="[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub"/>
-\</a>
+\<a href="[https://vision-2-build.vercel.app/](https://vision-2-build.vercel.app/)"> \<img src="[https://img.shields.io/badge/LIVE_DEMO-2563EB?style=for-the-badge&logo=vercel&logoColor=white](https://img.shields.io/badge/LIVE_DEMO-2563EB?style=for-the-badge\&logo=vercel\&logoColor=white)" alt="Live Demo"/> \</a>
 
 \<br/>\<br/>
 
-
-
-
-
-\
-
+\<img src="[https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB](https://img.shields.io/badge/React_19-20232A?style=flat-square\&logo=react\&logoColor=61DAFB)" alt="React"/> \<img src="[https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square\&logo=typescript\&logoColor=white)" alt="TypeScript"/> \<img src="[https://img.shields.io/badge/Vite_8-646CFF?style=flat-square&logo=vite&logoColor=white](https://img.shields.io/badge/Vite_8-646CFF?style=flat-square\&logo=vite\&logoColor=white)" alt="Vite"/> \<img src="[https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white](https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=flat-square\&logo=tailwindcss\&logoColor=white)" alt="Tailwind CSS"/> \<img src="[https://img.shields.io/badge/Google_Gemini-4285F4?style=flat-square&logo=googlegemini&logoColor=white](https://img.shields.io/badge/Google_Gemini-4285F4?style=flat-square\&logo=googlegemini\&logoColor=white)" alt="Gemini"/> \<img src="[https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white](https://img.shields.io/badge/Express-000000?style=flat-square\&logo=express\&logoColor=white)" alt="Express"/>
 
 \</div>
 
@@ -38,7 +28,9 @@ Software requirements are often scattered across documents, PDFs and conversatio
 
 **The result:** Miscommunication, incomplete specifications and unexpected implementation issues.
 
-\<div align="center">   \<img width="100%" src="[https://github.com/user-attachments/assets/554c3a75-1a2e-4fd6-9891-08a92fdba8c6](https://github.com/user-attachments/assets/554c3a75-1a2e-4fd6-9891-08a92fdba8c6)" alt="Software specification problem visualization"/> \</div>
+\<div align="center">
+\<img width="100%" src="[https://github.com/user-attachments/assets/554c3a75-1a2e-4fd6-9891-08a92fdba8c6](https://github.com/user-attachments/assets/554c3a75-1a2e-4fd6-9891-08a92fdba8c6)" alt="Software specification problem visualization"/>
+\</div>
 
 ## The Solution
 
@@ -58,7 +50,9 @@ It connects requirements, components, APIs, data entities and testing criteria, 
 
 The platform combines document processing, interactive graph visualization, AI-powered analysis, web-based technical enrichment and persistent project data.
 
-\<div align="center">   \<img width="100%" src="[https://github.com/user-attachments/assets/2dd30b8d-7aef-4453-92df-1931fced3103](https://github.com/user-attachments/assets/2dd30b8d-7aef-4453-92df-1931fced3103)" alt="Vision2Build system architecture"/> \</div>
+\<div align="center">
+\<img width="100%" src="[https://github.com/user-attachments/assets/2dd30b8d-7aef-4453-92df-1931fced3103](https://github.com/user-attachments/assets/2dd30b8d-7aef-4453-92df-1931fced3103)" alt="Vision2Build system architecture"/>
+\</div>
 
 ---
 
@@ -66,57 +60,42 @@ The platform combines document processing, interactive graph visualization, AI-p
 
 \<table> \<tr> \<td width="50%" valign="top">
 
-\<img src="[https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/file-up.svg](https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/file-up.svg)" width="22" align="left" alt="Document ingestion"/>
+**\<img src="[https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/file-up.svg](https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/file-up.svg)" width="20" height="20" align="absmiddle" alt=""/> Document Ingestion**
 
-**Document Ingestion**
-
-\<br/>
 Import PDF, DOCX and TXT documents and extract structured requirements.
 
-\</td>
-\<td width="50%" valign="top">
+\</td> \<td width="50%" valign="top">
 
-\<img src="[https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/network.svg](https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/network.svg)" width="22" align="left" alt="Dependency graph"/>
+**\<img src="[https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/network.svg](https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/network.svg)" width="20" height="20" align="absmiddle" alt=""/> Interactive Dependency Graph**
 
-**Interactive Dependency Graph**
-
-\<br/> Explore connected requirements and architecture nodes with automatic graph layout.
+Explore connected requirements and architecture nodes with automatic graph layout.
 
 \</td> \</tr> \<tr> \<td width="50%" valign="top">
 
-\<img src="[https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/search-check.svg](https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/search-check.svg)" width="22" align="left" alt="Knowledge enrichment"/>
+**\<img src="[https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/search-check.svg](https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/search-check.svg)" width="20" height="20" align="absmiddle" alt=""/> Knowledge Enrichment**
 
-**Knowledge Enrichment**
-
-\<br/>
 Use Serper Search API to retrieve relevant technical information and references.
 
+\</td> \<td width="50%" valign="top">
+
+**\<img src="[https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/shield-check.svg](https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/shield-check.svg)" width="20" height="20" align="absmiddle" alt=""/> Quality Validation**
+
+Identify missing details, contradictions and structural issues in specifications.
+
 \</td>
+\</tr>
+\<tr>
 \<td width="50%" valign="top">
 
-\<img src="[https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/shield-check.svg](https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/shield-check.svg)" width="22" align="left" alt="Validation"/>
+**\<img src="[https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/message-circle-question.svg](https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/message-circle-question.svg)" width="20" height="20" align="absmiddle" alt=""/> AI Clarification & Assistant**
 
-**Quality Validation**
-
-\<br/> Identify missing details, contradictions and structural issues in specifications.
-
-\</td> \</tr> \<tr> \<td width="50%" valign="top">
-
-\<img src="[https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/message-circle-question.svg](https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/message-circle-question.svg)" width="22" align="left" alt="Clarification"/>
-
-**AI Clarification & Assistant**
-
-\<br/>
 Identify unresolved questions and refine specifications through guided interactions.
 
 \</td>
 \<td width="50%" valign="top">
 
-\<img src="[https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/git-branch.svg](https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/git-branch.svg)" width="22" align="left" alt="Impact simulation"/>
+**\<img src="[https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/git-branch.svg](https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/git-branch.svg)" width="20" height="20" align="absmiddle" alt=""/> What-If Impact Simulation**
 
-**What-If Impact Simulation**
-
-\<br/>
 Trace downstream dependencies and evaluate potential changes before approval.
 
 \</td>
@@ -124,19 +103,15 @@ Trace downstream dependencies and evaluate potential changes before approval.
 \<tr>
 \<td width="50%" valign="top">
 
-\<img src="[https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/history.svg](https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/history.svg)" width="22" align="left" alt="Version history"/>
+**\<img src="[https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/history.svg](https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/history.svg)" width="20" height="20" align="absmiddle" alt=""/> Version History**
 
-**Version History**
+Save specification snapshots and review changes across project iterations.
 
-\<br/> Save specification snapshots and review changes across project iterations.
+\</td>
+\<td width="50%" valign="top">
 
-\</td> \<td width="50%" valign="top">
+**\<img src="[https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/file-output.svg](https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/file-output.svg)" width="20" height="20" align="absmiddle" alt=""/> Engineering Blueprint Export**
 
-\<img src="[https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/file-output.svg](https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/file-output.svg)" width="22" align="left" alt="Blueprint export"/>
-
-**Engineering Blueprint Export**
-
-\<br/>
 Generate shareable engineering specifications and export graph visualizations.
 
 \</td>
@@ -149,7 +124,9 @@ Generate shareable engineering specifications and export graph visualizations.
 
 The complete workflow takes a project from document ingestion to an exportable engineering blueprint.
 
-\<div align="center">   \<img width="100%" src="[https://github.com/user-attachments/assets/3fee5e6c-43f0-4e01-819c-213b37635b39](https://github.com/user-attachments/assets/3fee5e6c-43f0-4e01-819c-213b37635b39)" alt="Specification lifecycle"/> \</div>
+\<div align="center">
+\<img width="100%" src="[https://github.com/user-attachments/assets/3fee5e6c-43f0-4e01-819c-213b37635b39](https://github.com/user-attachments/assets/3fee5e6c-43f0-4e01-819c-213b37635b39)" alt="Specification lifecycle"/>
+\</div>
 
 ---
 
@@ -170,7 +147,11 @@ The complete workflow takes a project from document ingestion to an exportable e
 
 ## Application Preview
 
-\<div align="center">   \<img width="100%" src="[https://github.com/user-attachments/assets/6af42766-a193-466e-92f4-12a7fd5cca8a](https://github.com/user-attachments/assets/6af42766-a193-466e-92f4-12a7fd5cca8a)" alt="Vision2Build application interface"/>   \<sub>Interactive workspace and specification graph\</sub> \</div>
+\<div align="center">
+\<img width="100%" src="[https://github.com/user-attachments/assets/6af42766-a193-466e-92f4-12a7fd5cca8a](https://github.com/user-attachments/assets/6af42766-a193-466e-92f4-12a7fd5cca8a)" alt="Vision2Build application interface"/>
+\<br/>
+\<sub>Interactive workspace and specification graph\</sub>
+\</div>
 
 ---
 
@@ -222,12 +203,10 @@ Open `http://localhost:3000` in your browser.
 
 \<div align="center">
 
-\<img width="100%" src="[https://github.com/user-attachments/assets/6af42766-a193-466e-92f4-12a7fd5cca8a](https://github.com/user-attachments/assets/6af42766-a193-466e-92f4-12a7fd5cca8a)" alt="Vision2Build workspace"/>
-
-\<br/>\<br/>
-
 ### From Ideas to Intelligent Software Blueprints.
 
 **Vision2Build**
+
+\<a href="[https://vision-2-build.vercel.app/](https://vision-2-build.vercel.app/)">Live Demo\</a>
 
 \</div>
