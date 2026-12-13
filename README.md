@@ -61,12 +61,10 @@ https://github.com/user-attachments/assets/554c3a75-1a2e-4fd6-9891-08a92fdba8c6
 
 ### Specification Lifecycle
 
-<!-- Replace with your lifecycle diagram image -->
-<!-- <img width="836" height="302" alt="Specification Lifecycle" src="YOUR_LIFECYCLE_DIAGRAM_URL" /> -->
 
-```
-Ingest  →  Extract  →  Clarify  →  Enrich  →  Validate  →  Simulate  →  Snapshot  →  Export
-```
+<img width="1713" height="315" alt="{4EAA9C71-4756-497B-9420-5C8109DF1327}" src="https://github.com/user-attachments/assets/3fee5e6c-43f0-4e01-819c-213b37635b39" />
+
+
 
 ---
 
