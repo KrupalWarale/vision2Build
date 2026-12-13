@@ -2,7 +2,7 @@
 
 
 
-<h1 align="center"><img width="48" height="48" alt="image" src="https://github.com" align="absmiddle" /> <b>Vision2Build — AI-Powered Living Software Specification Platform</b></h1>
+<h1 align="center"><img width="48" height="48" alt="image" src="https://github.com/user-attachments/assets/95627c13-085b-467a-9e82-32a76e788026" align="absmiddle" /> <b>Vision2Build </b></h1>
 
 
 ---
