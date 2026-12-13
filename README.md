@@ -27,7 +27,7 @@
 
 ## 01 — The Problem
 
-Many software projects begin with an idea, but that idea is not always clearly defined. Clients often know what they want to achieve but struggle to explain every feature, business rule, constraint, or expected behavior. As a result, developers must interpret incomplete descriptions, make assumptions, and repeatedly go back to clients for clarification.
+Many software projects begin with an idea, but that idea is not always clearly defined. Users often know what they want to achieve but struggle to explain every feature, business rule, constraint, or expected behavior. As a result, developers must interpret incomplete descriptions, make assumptions, and repeatedly go back to clients for clarification.
 
 This gap in communication can lead to misunderstood requirements, overlooked features, conflicting expectations, project delays, and costly rework. Even when requirements are documented, they are often scattered across conversations and documents, making it difficult to understand how different requirements relate to one another or how a change in one area may affect the rest of the project.
 
