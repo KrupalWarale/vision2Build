@@ -116,5 +116,5 @@ npm run dev
 
 App runs at `http://localhost:3000`.
 
-<img width="1912" height="239" alt="image" src="https://github.com/user-attachments/assets/605de607-805f-4927-974a-2ca32ffe050b" />
+<img width="1760" height="348" alt="{177629DA-9F4F-4E24-9C07-EFEAC3F1C5B7}" src="https://github.com/user-attachments/assets/cbee5742-21fd-42d1-9e10-4be28c328aef" />
 
