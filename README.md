@@ -43,9 +43,8 @@ Software specifications usually live in scattered PDFs, docs, and chat threadsâ€
 
 **Vision2Build closes this gap.**
 
-
-
 https://github.com/user-attachments/assets/554c3a75-1a2e-4fd6-9891-08a92fdba8c6
+
 ---
 
 ### The Solution
