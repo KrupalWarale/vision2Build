@@ -46,8 +46,12 @@ It connects requirements, components, APIs, data entities and testing criteria, 
 - Simulate downstream effects before approving changes.
 - Maintain version history and export engineering blueprints.
 
-<div align="center">
+  <br>
 
+<div align="center">
+---
+
+ 
 ## VIDEO DEMO
 
 
