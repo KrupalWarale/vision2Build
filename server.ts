@@ -4,7 +4,6 @@ import path from 'path';
 import fs from 'fs';
 import multer from 'multer';
 import mammoth from 'mammoth';
-import { createServer as createViteServer } from 'vite';
 import {
   deleteProjectById,
   getProjectById,
@@ -1228,6 +1227,7 @@ async function startServer() {
   const isProd = process.env.NODE_ENV === 'production';
 
   if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
