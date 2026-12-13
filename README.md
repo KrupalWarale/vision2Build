@@ -39,16 +39,12 @@ https://github.com/user-attachments/assets/554c3a75-1a2e-4fd6-9891-08a92fdba8c6
 
 ### The Solution
 
-One workspace that converts messy requirement documents into a structured, evolving dependency graph ready for engineering.
 
-<!-- Replace with your solution / architecture diagram image -->
-<!-- <img width="1236" height="292" alt="Solution Overview" src="YOUR_SOLUTION_DIAGRAM_URL" /> -->
-
-```
-Upload Docs (PDF / DOCX / TXT)  →  Extract Spec Graph  →  Enrich & Validate  →  Simulate Impact  →  Export Blueprint
-```
 
 ---
+### Project Architetcture 
+<img width="1774" height="887" alt="image" src="https://github.com/user-attachments/assets/2dd30b8d-7aef-4453-92df-1931fced3103" />
+
 
 ### Features
 
