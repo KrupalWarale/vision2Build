@@ -37,20 +37,23 @@ The real challenge is not just collecting requirements; it is turning an evolvin
 
 ## 02 — The Solution
 
-Vision2Build is an AI-powered requirement engineering platform that transforms unclear project ideas into structured software development blueprints.
+## The Solution
 
-1. **Project Idea Analysis:** AI agents analyze the client's project description to understand its scope and objectives.
+Vision2Build is an AI-powered requirement engineering platform that transforms unclear project ideas into structured, traceable, and research-supported software development blueprints.
 
-2. **Requirement Extraction:** Extracts and organizes functional and non-functional requirements.
+1. **Project Idea Analysis:** AI agents analyze the client's project description and uploaded documents to understand the project scope and objectives.
+
+2. **Requirement Extraction:** Extracts functional and non-functional requirements and organizes them into structured nodes such as client statements, user stories, business rules, and acceptance criteria.
 
 3. **Ambiguity Detection and Clarification:** Identifies missing information, ambiguities, and conflicts, then generates priority-based questions to clarify client expectations.
 
-4. **Requirement DNA and Traceability:** Creates traceable requirement records with unique IDs, source information, statuses, and dependencies.
+4. **Requirement DNA and Traceability:** Assigns each requirement a unique ID, source, status, and dependencies. Connects nodes such as components, APIs, database entities, and test cases through relationships in an interactive dependency graph.
 
-5. **What-if Impact Simulation:** Analyzes related requirements and dependencies to identify the potential effects of proposed changes.
+5. **What-if Impact Simulation:** Analyzes downstream dependencies to identify how proposed changes to one requirement or node may affect other parts of the system.
 
-6. **Blueprint Generation and Approval:** Generates a structured blueprint for client review, approval, and PDF export.
+6. **Blueprint Generation and Approval:** Generates a structured, versioned software blueprint for review, approval, and PDF export.
 
+**Research and Technical Discovery:** Vision2Build also supports technical research through implementation queries and web-grounded enrichment. Users can explore relevant technologies, discover official documentation, and attach verified references to individual nodes, helping them make informed technical decisions and build a stronger foundation for implementation.
   <br>
 
 <div align="center">
