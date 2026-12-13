@@ -5,10 +5,8 @@
 
 
 
-<img width="1254" height="1254" alt="image" src="https://github.com/user-attachments/assets/edcb9f57-108c-4aa5-a8eb-3cd373ad8b04" />
+<p align="center"><img width="32" height="32" alt="image" src="https://github.com" align="absmiddle" /> <b>Vision2Build — AI-Powered Living Software Specification Platform</b></p>
 
-# Vision2Build
-**AI-Powered Living Software Specification Platform**
 
 ---
 
