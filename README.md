@@ -10,7 +10,6 @@
 
 <p>Transform raw product requirements into interactive, validated engineering blueprints.</p>
 <br>
-<br>
 <a href="https://vision-2-build.vercel.app/">Explore the Live Demo</a>
 <br><br>
 
